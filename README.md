@@ -4,6 +4,8 @@ Oregon river monitoring and fishing-planning dashboard. GitHub is the authoritat
 
 Features: live USGS flow, gauge height and water temperature; historical charts and comparisons; interactive USGS basemap and gauge selection; documented USFS recreation sites; Open-Meteo weather; browser-local personal thresholds.
 
+The NOAA forecast increment adds on-demand forecast charts, summaries, and personal-flow comparisons. Live NOAA verification is blocked in the current Cloud environment; see [forecast implementation, validation limits, and screenshots](FORECASTS.md) before merging or deploying it.
+
 No journal, account, backend, paid service, or stored observation database. River-line overlays are deferred. Personal suitability indicators are not legal or safety guidance. Weather is modeled; missing observations remain unavailable.
 
 ## Development

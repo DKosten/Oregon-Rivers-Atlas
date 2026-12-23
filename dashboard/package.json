@@ -9,8 +9,9 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
-    "test": "node tests/core.mjs && node tests/browser-data.mjs && node tests/gis-water-quality.mjs && node tests/river-data.mjs && node tests/explorer.mjs && node tests/snapshots.mjs",
-    "preview": "vite preview --host 0.0.0.0"
+    "test": "node tests/core.mjs && node tests/browser-data.mjs && node tests/gis-water-quality.mjs && node tests/river-data.mjs && node tests/explorer.mjs && node tests/snapshots.mjs && node tests/forecast.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "audit:forecasts": "node scripts/audit-forecasts.mjs"
   },
   "dependencies": {
     "lucide-react": "1.31.0",

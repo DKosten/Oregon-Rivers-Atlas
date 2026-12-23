@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-23T01:13:02.966Z",
+  "usgs": {
+    "status": 200,
+    "type": "cors"
+  },
+  "results": [
+    {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/14305500",
+      "error": "TypeError: Failed to fetch"
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/14305500",
+      "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    }
+  ]
+}
