@@ -9,7 +9,7 @@ test('live data, hydrography, mouse navigation, filters, history and base paths'
  for(const [river,station] of [['Siletz River','14305500'],['Alsea River','14306500'],['McKenzie River','14162500']]){
   await page.getByLabel('Select monitoring station').selectOption(station);
   await page.getByLabel('Map river geometry').selectOption(river);
-  await expect(page.locator('.river-overlay polyline').first()).toBeAttached({timeout:20000});await expect(page.locator('.selected-river')).toHaveAttribute('data-river',river);await expect(page.locator('.observation-card').first().locator('svg path')).toHaveCount(1,{timeout:60000});
+  await expect(page.locator('.river-overlay polyline').first()).toBeAttached({timeout:20000});await expect(page.locator('.selected-river')).toHaveAttribute('data-river',river);await expect(page.locator('.observation-card').first().locator('svg path[data-source="usgs"]')).toHaveCount(1,{timeout:60000});
   await expect(page.getByLabel('Select river reach').locator('option')).not.toHaveCount(1);
   await expect(page.locator('.tiles img').first()).toBeVisible();
   await expect.poll(()=>page.locator('.tiles img').evaluateAll(images=>images.filter(i=>(i as HTMLImageElement).naturalWidth>0).length)).toBeGreaterThan(0);

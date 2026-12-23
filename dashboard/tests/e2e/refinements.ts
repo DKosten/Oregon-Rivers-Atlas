@@ -4,7 +4,7 @@ export async function checkRefinements(page:Page,browser:Browser,info:TestInfo){
  const overlay=page.locator('.river-overlay');await expect(overlay).toHaveAttribute('data-rivers-loaded','81',{timeout:60000});
  const paths=page.locator('.all-rivers>path');const count=await paths.count();expect(count).toBeGreaterThanOrEqual(81);
  await expect(page.locator('.observation-card')).toHaveCount(5);
- for(const i of [0,1,2,3])await expect(page.locator('.observation-card').nth(i).locator('svg path')).toHaveCount(1,{timeout:60000});
+ for(const i of [0,1,2,3])await expect(page.locator('.observation-card').nth(i).locator('svg path[data-source="usgs"]')).toHaveCount(1,{timeout:60000});
  await expect(page.locator('.observation-card').nth(3)).toContainText('63680');await expect(page.locator('.observation-card').nth(3)).toContainText('_FNU');
  await expect.poll(async()=>await page.locator('.observation-card').nth(4).locator('svg').count()>0||(await page.locator('.observation-card').nth(4).innerText()).includes('No observation history available'),{timeout:60000}).toBeTruthy();console.log('SNAPSHOTS',await page.locator('.observation-grid').innerText());
  for(const map of ['imagery','topo','civil']){await page.getByLabel('Basemap').selectOption(map);await expect(page.locator('.selected-river')).toHaveAttribute('data-river','McKenzie River');await expect(paths).toHaveCount(count)}
